@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Incluir DISCIPLINA</title>
+</head>
+<body>
+    <h2><center>INcluir DIsciplina</center></h2>
+
+    <form id="disciplina">
+       Nome da disciplina: <input type="text" id="nome"><br>
+       Sigla: <input type="text" id="sigla"><br>
+       Carga Horária: <input type="text" id="carga"><br>
+       <br><button type="button" onclick="cadastrarDisciplina()">Cadastrar</button>
+    </form>
+
+    <h3 id="mensagem"></h3>
+
+    <script>
+       function cadastrarDisciplina() {
+           let nome = document.getElementById("nome").value;
+           let sigla = document.getElementById("sigla").value;
+           let carga = document.getElementById("carga").value;
+
+           let url = "criar_disciplina.php?nome=" + encodeURIComponent(nome) + "&sigla=" + encodeURIComponent(sigla) + "&carga=" + encodeURIComponent(carga);
+
+           let xhr = new XMLHttpRequest();
+
+           xhr.onreadystatechange = function() {
+               if(xhr.readyState == 4 && xhr.status == 200) {
+                   document.getElementById("mensagem").innerText = xhr.responseText;
+                   document.getElementById("disciplina").reset();
+               }
+           };
+
+           xhr.open("GET", url, true);
+           xhr.send();
+       }
+    </script>
+</body>
+</html>
