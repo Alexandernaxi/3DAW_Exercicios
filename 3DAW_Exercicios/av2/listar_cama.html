@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Albergue</title>
+</head>
+<body>
+    <h3><center>Listar Cama</center></h3>
+
+    <div id="resultado"></div> 
+
+    <script>
+            window.onload() = function() {
+            let xhr = new XMLHttpRequest();
+
+            xhr.onreadystatechange = function() {
+                if(xhr.readyState == 4 && xhr.status == 400) {
+                    document.getElementById("resultado").innerText = xhr.responseText;
+                }
+            };
+
+            xhr.open("GET", "listar_cama.php", true);
+            xhr.send();
+        };
+    </script>
+</body>
+</html>
