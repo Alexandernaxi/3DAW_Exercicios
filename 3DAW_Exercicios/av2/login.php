@@ -23,6 +23,4 @@ if ($_SERVER['REQUEST_METHOD'] == 'GET') {
         echo "Usuário ou senha inválidos";
     }
 }
-
-$conn->close();
 ?>
