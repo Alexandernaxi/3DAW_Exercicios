@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css">
+    <title>Excluir Quarto</title>
+</head>
+<body>
+    <h2><center>Excluir Quarto</center></h2>
+
+    <form id="excluir">
+        ID do quarto que deseja excluir: <input type="text" id="id"><br><br>
+        <button type="button" onclick="excluir()">Excluir</button>
+    </form>
+
+    <h3 id="mensagem"></h3>
+
+    <script>
+        function excluir() {
+            let id = document.getElementById("id").value;
+            let url = "excluir_quarto.php?id=" + encodeURIComponent(id);
+            let xhr = new XMLHttpRequest();
+
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    document.getElementById("mensagem").innerText = xhr.responseText;
+                    document.getElementById("excluir").reset();
+                }
+            };
+
+            xhr.open("GET", url, true);
+            xhr.send();
+        }
+    </script>
+</body>
+</html>

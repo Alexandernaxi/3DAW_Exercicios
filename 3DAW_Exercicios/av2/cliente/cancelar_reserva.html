@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css">
+    <title>Cancelar Reserva</title>
+</head>
+<body>
+    <h2><center>Cancelar Reserva</center></h2>
+
+    <form id="cancelar">
+        ID da reserva: <input type="text" id="id"><br><br>
+        <button type="button" onclick="cancelar()">Cancelar Reserva</button>
+    </form>
+
+    <h3 id="mensagem"></h3>
+
+    <script>
+        function cancelar() {
+            let id = document.getElementById("id").value;
+            let url = "cancelar_reserva.php?id=" + encodeURIComponent(id);
+            
+            let xhr = new XMLHttpRequest();
+
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    document.getElementById("mensagem").innerText = xhr.responseText;
+                    document.getElementById("cancelar").reset();
+                }
+            };
+
+            xhr.open("GET", url);
+            xhr.send();
+        }
+    </script>
+</body>
+</html>

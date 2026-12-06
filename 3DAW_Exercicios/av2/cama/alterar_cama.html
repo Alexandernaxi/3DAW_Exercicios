@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css">
+    <title>Alterar Cama</title>
+</head>
+<body>
+    <h2><center>Alterar Cama</center></h2>
+
+    <form id="alterar">
+        ID da cama: <input type="number" id="id" required><br>
+        Status:
+        <select id="status">
+            <option value="livre">livre</option>
+            <option value="ocupada">ocupada</option>
+        </select><br><br>
+        <button type="button" onclick="alterar()">Alterar</button>
+    </form>
+
+    <h3 id="mensagem"></h3>
+
+    <script>
+        function alterar() {
+            let id = document.getElementById("id").value;
+            let status = document.getElementById("status").value;
+
+            let url = "alterar_cama.php?id=" + encodeURIComponent(id) + "&status=" + encodeURIComponent(status);
+
+            let xhr = new XMLHttpRequest();
+
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    document.getElementById("mensagem").innerText = xhr.responseText;
+                    document.getElementById("alterar").reset();
+                }
+            };
+
+            xhr.open("GET", url, true);
+            xhr.send();
+        }
+    </script>
+</body>
+</html>

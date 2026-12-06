@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css">
+    <title>Minhas Reservas</title>
+</head>
+<body>
+    <h2><center>Minhas Reservas</center></h2>
+
+    <form id="form_cancelar">
+        Usuário: <input type="text" id="usuario" value="cliente">
+        <button type="button" onclick="carregar()">Buscar</button><br><br>
+
+        ID da Reserva: <input type="text" id="id_reserva">
+        <button type="button" onclick="cancelar()">Cancelar</button>
+    </form>
+
+    <h3 id="mensagem"></h3>
+    <div id="lista"></div>
+
+    <script>
+        function carregar() {
+            let usuario = document.getElementById("usuario").value;
+            let xhr = new XMLHttpRequest();
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    document.getElementById("lista").innerHTML = xhr.responseText;
+                }
+            };
+            xhr.open("GET", "listar_reservas.php?usuario=" + encodeURIComponent(usuario));
+            xhr.send();
+        }
+
+        function cancelar() {
+            let id = document.getElementById("id_reserva").value;
+            let xhr = new XMLHttpRequest();
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    document.getElementById("mensagem").innerText = xhr.responseText;
+                    document.getElementById("form_cancelar").reset();
+                    carregar();
+                }
+            };
+            xhr.open("GET", "cancelar_reserva.php?id=" + encodeURIComponent(id));
+            xhr.send();
+        }
+
+        window.onload = carregar;
+    </script>
+</body>
+</html>

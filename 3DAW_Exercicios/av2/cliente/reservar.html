@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css">
+    <title>Reservar</title>
+</head>
+<body>
+    <h2><center>Reservar Vaga ou Quarto</center></h2>
+
+    <form id="form_reserva">
+        Usuário: <input type="text" id="usuario" value="cliente"><br><br>
+        Data início (12:00): <input type="date" id="data_inicio"><br><br>
+        Dias (término às 12:00): <input type="number" id="dias" min="1" value="1"><br><br>
+        <button type="button" onclick="consultar()">Consultar Disponíveis</button><br><br>
+
+        Tipo:
+        <select id="tipo_reserva">
+            <option value="vaga">Vaga</option>
+            <option value="quarto">Quarto</option>
+        </select><br><br>
+        ID Quarto: <input type="text" id="id_quarto"><br><br>
+        ID Cama (se vaga): <input type="text" id="id_cama"><br><br>
+        <button type="button" onclick="reservar()">Reservar</button>
+    </form>
+
+    <h3 id="mensagem"></h3>
+    <div id="disponiveis"></div>
+
+    <script>
+        function consultar() {
+            let data_inicio = document.getElementById("data_inicio").value;
+            let dias = document.getElementById("dias").value;
+            let url = "consultar_disponibilidade.php?data_inicio=" + encodeURIComponent(data_inicio) + "&dias=" + encodeURIComponent(dias);
+
+            let xhr = new XMLHttpRequest();
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    document.getElementById("disponiveis").innerHTML = xhr.responseText;
+                }
+            };
+            xhr.open("GET", url);
+            xhr.send();
+        }
+
+        function reservar() {
+            let usuario = document.getElementById("usuario").value;
+            let data_inicio = document.getElementById("data_inicio").value;
+            let dias = document.getElementById("dias").value;
+            let tipo_reserva = document.getElementById("tipo_reserva").value;
+            let id_quarto = document.getElementById("id_quarto").value;
+            let id_cama = document.getElementById("id_cama").value;
+
+            let url = "pagamento.html?usuario=" + encodeURIComponent(usuario)
+                + "&data_inicio=" + encodeURIComponent(data_inicio)
+                + "&dias=" + encodeURIComponent(dias)
+                + "&tipo_reserva=" + encodeURIComponent(tipo_reserva)
+                + "&id_quarto=" + encodeURIComponent(id_quarto)
+                + "&id_cama=" + encodeURIComponent(id_cama);
+
+            window.location.href = url;
+        }
+    </script>
+</body>
+</html>

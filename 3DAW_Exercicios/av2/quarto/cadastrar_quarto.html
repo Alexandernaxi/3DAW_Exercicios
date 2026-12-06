@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css">
+    <title>Cadastrar Quarto</title>
+</head>
+<body>
+    <h2><center>Cadastrar Quarto</center></h2>
+
+    <form id="cadastrar">
+        Número: <input type="text" id="numero"><br><br>
+        Quantidade de vagas (4, 8 ou 12): <input type="text" id="qtd_vagas"><br><br>
+        Tem banheiro (sim/nao): <input type="text" id="tem_banheiro"><br><br>
+        Característica: <input type="text" id="caracteristica"><br><br>
+        <button type="button" onclick="cadastrar()">Cadastrar</button>
+    </form>
+
+    <h3 id="mensagem"></h3>
+
+    <script>
+        function cadastrar() {
+            let numero = document.getElementById("numero").value;
+            let qtd_vagas = document.getElementById("qtd_vagas").value;
+            let tem_banheiro = document.getElementById("tem_banheiro").value;
+            let caracteristica = document.getElementById("caracteristica").value;
+
+            let url = "cadastrar_quarto.php?numero=" + encodeURIComponent(numero) + "&qtd_vagas=" + encodeURIComponent(qtd_vagas) + "&tem_banheiro=" + encodeURIComponent(tem_banheiro) + "&caracteristica=" + encodeURIComponent(caracteristica);
+
+            let xhr = new XMLHttpRequest();
+
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    document.getElementById("mensagem").innerText = xhr.responseText;
+                    document.getElementById("cadastrar").reset();
+                }
+            };
+
+            xhr.open("GET", url, true);
+            xhr.send();
+        }
+    </script>
+</body>
+</html>

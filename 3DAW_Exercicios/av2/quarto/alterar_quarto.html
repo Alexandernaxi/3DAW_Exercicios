@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css">
+    <title>Alterar Quarto</title>
+</head>
+<body>
+    <h2><center>Alterar Quarto</center></h2>
+
+    <form id="alterar">
+        ID do quarto: <input type="text" id="id"><br><br>
+        Novo número: <input type="text" id="numero"><br><br>
+        Nova quantidade de vagas (4, 8 ou 12): <input type="text" id="qtd_vagas"><br><br>
+        Tem banheiro (sim/nao): <input type="text" id="tem_banheiro"><br><br>
+        Nova característica: <input type="text" id="caracteristica"><br><br>
+        <button type="button" onclick="alterar()">Alterar</button>
+    </form>
+
+    <h3 id="mensagem"></h3>
+
+    <script>
+        function alterar() {
+            let id = document.getElementById("id").value;
+            let numero = document.getElementById("numero").value;
+            let qtd_vagas = document.getElementById("qtd_vagas").value;
+            let tem_banheiro = document.getElementById("tem_banheiro").value;
+            let caracteristica = document.getElementById("caracteristica").value;
+
+            let url = "alterar_quarto.php?id=" + encodeURIComponent(id) + "&numero=" + encodeURIComponent(numero) + "&qtd_vagas=" + encodeURIComponent(qtd_vagas) + "&tem_banheiro=" + encodeURIComponent(tem_banheiro) + "&caracteristica=" + encodeURIComponent(caracteristica);
+
+            let xhr = new XMLHttpRequest();
+
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    document.getElementById("mensagem").innerText = xhr.responseText;
+                    document.getElementById("alterar").reset();
+                }
+            };
+
+            xhr.open("GET", url, true);
+            xhr.send();
+        }
+    </script>
+</body>
+</html>

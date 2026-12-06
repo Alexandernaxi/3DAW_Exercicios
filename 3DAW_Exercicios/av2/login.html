@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Login</title>
+</head>
+<body>
+    <h2><center>Login</center></h2>
+
+    <form id="form_login">
+        Usuário: <input type="text" id="usuario"><br><br>
+        Senha: <input type="password" id="senha"><br><br>
+        <button type="button" onclick="entrar()">Entrar</button>
+    </form>
+
+    <h3 id="mensagem"></h3>
+
+    <script>
+        function entrar() {
+            let usuario = document.getElementById("usuario").value;
+            let senha = document.getElementById("senha").value;
+
+            let url = "login.php?usuario=" + encodeURIComponent(usuario) + "&senha=" + encodeURIComponent(senha);
+
+            let xhr = new XMLHttpRequest();
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    let resp = xhr.responseText.trim();
+                    if (resp === "admin") {
+                        window.location.href = "menu_admin.html";
+                    } else if (resp === "cliente") {
+                        window.location.href = "menu_cliente.html";
+                    } else {
+                        document.getElementById("mensagem").innerText = resp;
+                    }
+                }
+            };
+            xhr.open("GET", url, true);
+            xhr.send();
+        }
+    </script>
+</body>
+</html>

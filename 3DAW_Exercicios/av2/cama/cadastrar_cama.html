@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css">
+    <title>Cadastrar Cama</title>
+</head>
+<body>
+    <h2><center>Cadastrar Cama</center></h2>
+
+    <form id="cadastrar">
+        ID Cama: <input type="number" id="cama" required><br>
+        ID Quarto: <input type="number" id="quarto" required><br>
+        Status:
+        <select id="status">
+            <option value="livre" selected>livre</option>
+            <option value="ocupada">ocupada</option>
+        </select><br><br>
+        <button type="button" onclick="cadastrar()">Cadastrar</button>
+    </form>
+
+    <h3 id="mensagem"></h3>
+
+    <script>
+        function cadastrar() {
+            let idcama = document.getElementById("cama").value;
+            let idquarto = document.getElementById("quarto").value;
+            let status = document.getElementById("status").value;
+
+            let url = "cadastrar_cama.php?idcama=" + encodeURIComponent(idcama) + "&idquarto=" + encodeURIComponent(idquarto) + "&status=" + encodeURIComponent(status);
+
+            let xhr = new XMLHttpRequest();
+
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    document.getElementById("mensagem").innerText = xhr.responseText;
+                    document.getElementById("cadastrar").reset();
+                }
+            };
+
+            xhr.open("GET", url, true);
+            xhr.send();
+        }
+    </script>
+</body>
+</html>
