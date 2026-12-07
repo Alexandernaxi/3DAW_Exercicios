@@ -9,15 +9,11 @@
 <body>
     <h2><center>Minhas Reservas</center></h2>
 
-    <form id="form_cancelar">
+    <form id="form_listar">
         Usuário: <input type="text" id="usuario" value="cliente">
-        <button type="button" onclick="carregar()">Buscar</button><br><br>
-
-        ID da Reserva: <input type="text" id="id_reserva">
-        <button type="button" onclick="cancelar()">Cancelar</button>
+        <button type="button" onclick="carregar()">Buscar</button>
     </form>
 
-    <h3 id="mensagem"></h3>
     <div id="lista"></div>
 
     <script>
@@ -30,20 +26,6 @@
                 }
             };
             xhr.open("GET", "listar_reservas.php?usuario=" + encodeURIComponent(usuario));
-            xhr.send();
-        }
-
-        function cancelar() {
-            let id = document.getElementById("id_reserva").value;
-            let xhr = new XMLHttpRequest();
-            xhr.onreadystatechange = function() {
-                if (xhr.readyState == 4 && xhr.status == 200) {
-                    document.getElementById("mensagem").innerText = xhr.responseText;
-                    document.getElementById("form_cancelar").reset();
-                    carregar();
-                }
-            };
-            xhr.open("GET", "cancelar_reserva.php?id=" + encodeURIComponent(id));
             xhr.send();
         }
 
