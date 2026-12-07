@@ -6,7 +6,7 @@ $database = "av2";
 
 $conn = new mysqli($server, $host, $password, $database);
 if ($conn->connect_error) {
-    die("Conexão com o banco de dados falhou");
+    echo json_encode(["true" => false, "mensagem" => "Conexão com o banco de dados falhou"]);
 }
 
 if ($_SERVER['REQUEST_METHOD'] == 'GET') {
@@ -15,12 +15,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'GET') {
     $sql = "DELETE FROM quarto WHERE id = $id";
     if ($conn->query($sql) === TRUE) {
         if ($conn->affected_rows > 0) {
-            echo "quarto excluido";
+            echo json_encode(["true" => true, "mensagem" => "quarto excluido"]);
         } else {
-            echo "id de quarto nao existe";
+            echo json_encode(["true" => false, "mensagem" => "id de quarto nao existe"]);
         }
     } else {
-        echo "erro ao excluir quarto";
+        echo json_encode(["true" => false, "mensagem" => "erro ao excluir quarto"]);
     }
 }
 ?>
