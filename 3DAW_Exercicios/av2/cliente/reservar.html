@@ -17,11 +17,11 @@
 
         Tipo:
         <select id="tipo_reserva">
-            <option value="vaga">Cama</option>
+            <option value="vaga">Vaga</option>
             <option value="quarto">Quarto</option>
         </select><br><br>
         ID Quarto: <input type="text" id="id_quarto"><br><br>
-        ID Cama (se livre): <input type="text" id="id_cama"><br><br>
+        ID Cama (se vaga): <input type="text" id="id_cama"><br><br>
         <button type="button" onclick="reservar()">Reservar</button>
     </form>
 
@@ -37,10 +37,43 @@
             let xhr = new XMLHttpRequest();
             xhr.onreadystatechange = function() {
                 if (xhr.readyState == 4 && xhr.status == 200) {
-                    document.getElementById("disponiveis").innerHTML = xhr.responseText;
+                    let dados = JSON.parse(xhr.responseText);
+
+                    if (dados.true === false) {
+                        document.getElementById("mensagem").innerText = dados.mensagem;
+                        document.getElementById("disponiveis").innerHTML = "";
+                        return;
+                    }
+
+                    document.getElementById("mensagem").innerText = "";
+                    let html = "Período: " + dados[0].data_inicio + " (12:00) até " + dados[0].data_fim + " (12:00)<br><br>";
+
+                    for (let i = 0; i < dados.length; i++) {
+                        let q = dados[i];
+                        html += "Quarto ID: " + q.id + " | Nº: " + q.numero + " | Vagas: " + q.qtd_vagas + " | Banheiro: " + q.tem_banheiro + " | Detalhes: " + q.caracteristica + "<br>";
+
+                        if (!q.disponivel) {
+                            html += "Indisponível no período<br><br>";
+                        } else {
+                            html += "Quarto disponível<br>";
+
+                            for (let j = 0; j < q.camas.length; j++) {
+                                let c = q.camas[j];
+                                if (!c.livre) {
+                                    html += "- Vaga/Cama ID: " + c.id + " -> Ocupada<br>";
+                                } else {
+                                    html += "- Vaga/Cama ID: " + c.id + " | Cód: " + c.idcama + " | Banheiro no quarto: " + q.tem_banheiro + " | Detalhes: " + q.caracteristica + " | Carac ID: " + c.idcaracteristica + " -> Livre<br>";
+                                }
+                            }
+
+                            html += "<br>";
+                        }
+                    }
+
+                    document.getElementById("disponiveis").innerHTML = html;
                 }
             };
-            xhr.open("GET", url);
+            xhr.open("GET", url, true);
             xhr.send();
         }
 
