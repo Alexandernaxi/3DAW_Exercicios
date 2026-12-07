@@ -6,21 +6,21 @@ $database = "av2";
 
 $conn = new mysqli($server, $host, $password, $database);
 if ($conn->connect_error) {
-    die("Conexão com o banco de dados falhou");
-}
+    echo json_encode(["true" => false, "mensagem" => "Conexão com o banco de dados falhou"]);
+} else {
+    if ($_SERVER['REQUEST_METHOD'] == 'GET') {
+        $id = $_GET['id'] ?? '';
+        $sql = "DELETE FROM `cama` WHERE id = $id";
 
-if ($_SERVER['REQUEST_METHOD'] == 'GET') {
-    $id = $_GET['id'] ?? '';
-    $sql = "DELETE FROM `cama` WHERE id = $id";
-
-    if ($conn->query($sql) === TRUE) {
-        if ($conn->affected_rows > 0) {
-            echo "cama excluida";
+        if ($conn->query($sql) === TRUE) {
+            if ($conn->affected_rows > 0) {
+                echo json_encode(["true" => true, "mensagem" => "cama excluida"]);
+            } else {
+                echo json_encode(["true" => false, "mensagem" => "id de cama nao existe"]);
+            }
         } else {
-            echo "id de cama nao existe";
+            echo json_encode(["true" => false, "mensagem" => "erro ao excluir cama"]);
         }
-    } else {
-        echo "erro ao excluir cama";
     }
 }
 ?>
