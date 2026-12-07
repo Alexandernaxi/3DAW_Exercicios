@@ -17,7 +17,20 @@
 
             xhr.onreadystatechange = function() {
                 if (xhr.readyState == 4 && xhr.status == 200) {
-                    document.getElementById("resultado").innerHTML = xhr.responseText;
+                    let dados = JSON.parse(xhr.responseText);
+
+                    if (dados.true === false) {
+                        document.getElementById("resultado").innerText = dados.mensagem;
+                        return;
+                    }
+
+                    let html = "";
+
+                    for (let i = 0; i < dados.length; i++) {
+                        html += "ID: " + dados[i].id + " | ID Cama: " + dados[i].idcama + " | ID Quarto: " + dados[i].idquarto + " | Status: " + dados[i].status + "<br>";
+                    }
+
+                    document.getElementById("resultado").innerHTML = html;
                 }
             };
 
