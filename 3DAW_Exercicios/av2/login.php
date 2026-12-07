@@ -6,7 +6,7 @@ $database = "av2";
 
 $conn = new mysqli($server, $host, $password, $database);
 if ($conn->connect_error) {
-    die("Conexão com o banco de dados falhou");
+    echo json_encode(["true" => false, "mensagem" => "Conexão com o banco de dados falhou"]);
 }
 
 if ($_SERVER['REQUEST_METHOD'] == 'GET') {
@@ -18,9 +18,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'GET') {
 
     if ($res && $res->num_rows > 0) {
         $linha = $res->fetch_assoc();
-        echo $linha["perfil"];
+        echo json_encode(["perfil" => $linha["perfil"]]);
     } else {
-        echo "Usuário ou senha inválidos";
+        echo json_encode(["true" => false, "mensagem" => "Usuário ou senha inválidos"]);
     }
 }
 ?>
