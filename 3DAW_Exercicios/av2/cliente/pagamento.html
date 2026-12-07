@@ -27,10 +27,16 @@
             let xhr = new XMLHttpRequest();
             xhr.onreadystatechange = function() {
                 if (xhr.readyState == 4 && xhr.status == 200) {
-                    document.getElementById("mensagem").innerText = xhr.responseText;
+                    let dados = JSON.parse(xhr.responseText);
+
+                    document.getElementById("mensagem").innerText = dados.mensagem;
+
+                    if (dados.true) {
+                        document.getElementById("form_pagamento").reset();
+                    }
                 }
             };
-            xhr.open("GET", url);
+            xhr.open("GET", url, true);
             xhr.send();
         }
     </script>
