@@ -22,10 +22,23 @@
             let xhr = new XMLHttpRequest();
             xhr.onreadystatechange = function() {
                 if (xhr.readyState == 4 && xhr.status == 200) {
-                    document.getElementById("lista").innerHTML = xhr.responseText;
+                    let dados = JSON.parse(xhr.responseText);
+
+                    if (dados.true === false) {
+                        document.getElementById("lista").innerText = dados.mensagem;
+                        return;
+                    }
+
+                    let html = "";
+
+                    for (let i = 0; i < dados.length; i++) {
+                        html += "ID: " + dados[i].id + " | Tipo: " + dados[i].tipo_reserva + " | Quarto: " + dados[i].id_quarto + " | Cama: " + dados[i].id_cama + " | Período: " + dados[i].data_inicio + " até " + dados[i].data_fim + " (" + dados[i].dias + " dia(s)) | Status: " + dados[i].status + "<br>";
+                    }
+
+                    document.getElementById("lista").innerHTML = html;
                 }
             };
-            xhr.open("GET", "listar_reservas.php?usuario=" + encodeURIComponent(usuario));
+            xhr.open("GET", "listar_reservas.php?usuario=" + encodeURIComponent(usuario), true);
             xhr.send();
         }
 
