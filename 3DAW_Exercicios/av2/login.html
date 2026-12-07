@@ -27,13 +27,14 @@
             let xhr = new XMLHttpRequest();
             xhr.onreadystatechange = function() {
                 if (xhr.readyState == 4 && xhr.status == 200) {
-                    let resp = xhr.responseText.trim();
-                    if (resp === "admin") {
+                    let dados = JSON.parse(xhr.responseText);
+
+                    if (dados.perfil === "admin") {
                         window.location.href = "menu_admin.html";
-                    } else if (resp === "cliente") {
+                    } else if (dados.perfil === "cliente") {
                         window.location.href = "menu_cliente.html";
-                    } else {
-                        document.getElementById("mensagem").innerText = resp;
+                    } else if (dados.true === false) {
+                        document.getElementById("mensagem").innerText = dados.mensagem;
                     }
                 }
             };
