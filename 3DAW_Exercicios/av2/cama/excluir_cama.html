@@ -25,8 +25,13 @@
 
             xhr.onreadystatechange = function() {
                 if (xhr.readyState == 4 && xhr.status == 200) {
-                    document.getElementById("mensagem").innerText = xhr.responseText;
-                    document.getElementById("excluir").reset();
+                    let dados = JSON.parse(xhr.responseText);
+
+                    document.getElementById("mensagem").innerText = dados.mensagem;
+
+                    if (dados.true) {
+                        document.getElementById("excluir").reset();
+                    }
                 }
             };
 
