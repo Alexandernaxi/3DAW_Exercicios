@@ -52,12 +52,7 @@
             let id_quarto = document.getElementById("id_quarto").value;
             let id_cama = document.getElementById("id_cama").value;
 
-            let url = "pagamento.html?usuario=" + encodeURIComponent(usuario)
-                + "&data_inicio=" + encodeURIComponent(data_inicio)
-                + "&dias=" + encodeURIComponent(dias)
-                + "&tipo_reserva=" + encodeURIComponent(tipo_reserva)
-                + "&id_quarto=" + encodeURIComponent(id_quarto)
-                + "&id_cama=" + encodeURIComponent(id_cama);
+            let url = "pagamento.html?usuario=" + encodeURIComponent(usuario) + "&data_inicio=" + encodeURIComponent(data_inicio) + "&dias=" + encodeURIComponent(dias) + "&tipo_reserva=" + encodeURIComponent(tipo_reserva) + "&id_quarto=" + encodeURIComponent(id_quarto) + "&id_cama=" + encodeURIComponent(id_cama);
 
             window.location.href = url;
         }
