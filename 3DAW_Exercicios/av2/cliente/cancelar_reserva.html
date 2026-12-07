@@ -25,12 +25,17 @@
 
             xhr.onreadystatechange = function() {
                 if (xhr.readyState == 4 && xhr.status == 200) {
-                    document.getElementById("mensagem").innerText = xhr.responseText;
-                    document.getElementById("cancelar").reset();
+                    let dados = JSON.parse(xhr.responseText);
+
+                    document.getElementById("mensagem").innerText = dados.mensagem;
+
+                    if (dados.true) {
+                        document.getElementById("cancelar").reset();
+                    }
                 }
             };
 
-            xhr.open("GET", url);
+            xhr.open("GET", url, true);
             xhr.send();
         }
     </script>
